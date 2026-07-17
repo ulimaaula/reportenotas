@@ -1,0 +1,27 @@
+version: 2.1
+
+jobs:
+  deploy:
+    docker:
+      - image: cimg/node:lts
+    steps:
+      - checkout
+      - run:
+          name: Instalar gh-pages
+          command: npm install -g gh-pages
+      - run:
+          name: Configurar Git
+          command: |
+            git config --global user.email "ci@circleci.com"
+            git config --global user.name "CircleCI"
+      - run:
+          name: Deploy a GitHub Pages
+          command: gh-pages -d . -t true
+
+workflows:
+  deploy-workflow:
+    jobs:
+      - deploy:
+          filters:
+            branches:
+              only: main
